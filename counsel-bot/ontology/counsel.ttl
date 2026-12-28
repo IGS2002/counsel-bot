@@ -27,7 +27,7 @@
   :requiresReferral :UniversityCounselling ; :recommendsResource :D1 .
 :StudyPlanning a :AcademicConcern ; rdfs:label "study planning" ; :category "study" ;
   :keyword "study", "studies", "study plan", "lectures", "semester", "assignments", "academic advice", "subjects", "gpa" ;
-  :relatedTo :TimeManagement ; :supportedBy :AcademicAdvising ; :recommendsResource :D2 .
+  :relatedTo :TimeManagement ; :supportedBy :AcademicAdvising ; :recommendsResource :D2, :D8 .
 :TimeManagement a :AcademicConcern ; rdfs:label "time management" ; :category "time" ;
   :keyword "time management", "manage time", "manage my time", "deadlines", "procrastinate", "schedule" ;
   :supportedBy :AcademicAdvising ; :recommendsResource :D3 .
@@ -36,7 +36,7 @@
   :relatedTo :GeneralStress ; :supportedBy :StudentWelfare ; :recommendsResource :D4 .
 :GeneralStress a :WellbeingConcern ; rdfs:label "stress and wellbeing" ; :category "wellbeing" ;
   :keyword "stress", "stressed", "pressure", "sleep", "anxious", "anxiety", "sad", "worried", "overwhelmed", "tablets" ;
-  :supportedBy :UniversityCounselling ; :requiresReferral :UniversityCounselling ; :recommendsResource :D5 .
+  :supportedBy :UniversityCounselling ; :requiresReferral :UniversityCounselling ; :recommendsResource :D5, :D7 .
 :FinancialDifficulty a :FinancialConcern ; rdfs:label "financial difficulty" ; :category "financial" ;
   :keyword "money", "pay", "financial", "boarding", "bursary", "scholarship", "afford" ;
   :supportedBy :StudentWelfare ; :requiresReferral :StudentWelfare ; :recommendsResource :D6 .
@@ -46,16 +46,18 @@
     "better off dead", "overdose", "kill himself", "kill herself", "hurt himself", "hurt herself" ;
   :requiresReferral :Helpline1926, :CCCline1333, :Sumithrayo .
 
-:UniversityCounselling a :ReferralService ; :title "University counselling service" ; :contact "PLACEHOLDER" ; :eligibility "Registered students" .
-:AcademicAdvising a :ReferralService ; :title "Academic advising / your academic mentor" ; :contact "PLACEHOLDER" ; :eligibility "Registered students" .
-:StudentWelfare a :ReferralService ; :title "Student welfare office" ; :contact "PLACEHOLDER" ; :eligibility "Registered students" .
+:UniversityCounselling a :ReferralService ; :title "KDU student counselling" ; :contact "via KDU exchange 011 2632028" ; :eligibility "Registered students" .
+:AcademicAdvising a :ReferralService ; :title "Your Course Coordinator (academic matters)" ; :contact "through your faculty office" ; :eligibility "Registered students" .
+:StudentWelfare a :ReferralService ; :title "Course Coordinator or faculty Assistant Registrar" ; :contact "through your faculty office" ; :eligibility "Registered students" .
 :Helpline1926 a :ReferralService ; :title "National Mental Health Helpline" ; :contact "1926" .
 :CCCline1333 a :ReferralService ; :title "CCCline" ; :contact "1333" .
 :Sumithrayo a :ReferralService ; :title "Sri Lanka Sumithrayo" ; :contact "see srilankasumithrayo.lk" ; :source "https://srilankasumithrayo.lk" .
 
-:D1 a :GuidanceDocument ; :title "Coping with exam stress" ; :applicableConcern :ExamStress .
-:D2 a :GuidanceDocument ; :title "Study planning" ; :applicableConcern :StudyPlanning .
-:D3 a :GuidanceDocument ; :title "Managing time" ; :applicableConcern :TimeManagement .
-:D4 a :GuidanceDocument ; :title "Settling into university" ; :applicableConcern :UniversityAdjustment .
-:D5 a :GuidanceDocument ; :title "Stress and sleep" ; :applicableConcern :GeneralStress .
-:D6 a :GuidanceDocument ; :title "Money difficulties" ; :applicableConcern :FinancialDifficulty .
+:D1 a :GuidanceDocument ; :title "Coping with exam stress" ; :source "The Complete University Guide, exam stress tips" ; :applicableConcern :ExamStress .
+:D2 a :GuidanceDocument ; :title "KDU study expectations and library" ; :source "KDU Student Guide for Day Scholars, 3rd edition (effective 2021)" ; :applicableConcern :StudyPlanning .
+:D3 a :GuidanceDocument ; :title "KDU daily timetable and time management" ; :source "KDU Student Guide for Day Scholars, 3rd edition (effective 2021)" ; :applicableConcern :TimeManagement .
+:D4 a :GuidanceDocument ; :title "KDU settling in, clubs and safety" ; :source "KDU Student Guide for Day Scholars, 3rd edition (effective 2021) and KDU Facilities for Students page" ; :applicableConcern :UniversityAdjustment .
+:D5 a :GuidanceDocument ; :title "Sleep and exams" ; :source "The Sleep Charity, Sleep and Exams leaflet" ; :applicableConcern :GeneralStress .
+:D6 a :GuidanceDocument ; :title "KDU course fees and money matters" ; :source "KDU Student Guide for Day Scholars, 3rd edition (effective 2021)" ; :applicableConcern :FinancialDifficulty .
+:D7 a :GuidanceDocument ; :title "KDU counselling and support contacts" ; :source "KDU Facilities for Students page and KDU Student Guide for Day Scholars, 3rd edition (effective 2021)" ; :applicableConcern :GeneralStress .
+:D8 a :GuidanceDocument ; :title "KDU academic contacts and medical certificates" ; :source "KDU Student Guide for Day Scholars, 3rd edition (effective 2021)" ; :applicableConcern :StudyPlanning .
