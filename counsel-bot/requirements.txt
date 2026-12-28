@@ -1,0 +1,9 @@
+streamlit
+ollama
+chromadb
+rdflib
+pypdf
+pandas
+matplotlib
+networkx
+pytest

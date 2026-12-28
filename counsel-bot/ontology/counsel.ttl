@@ -1,0 +1,61 @@
+@prefix : <http://example.org/counsel#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:Student a owl:Class . :StudentConcern a owl:Class . :SupportResource a owl:Class .
+:AcademicConcern a owl:Class ; rdfs:subClassOf :StudentConcern .
+:WellbeingConcern a owl:Class ; rdfs:subClassOf :StudentConcern .
+:AdjustmentConcern a owl:Class ; rdfs:subClassOf :StudentConcern .
+:FinancialConcern a owl:Class ; rdfs:subClassOf :StudentConcern .
+:CrisisConcern a owl:Class ; rdfs:subClassOf :WellbeingConcern .
+:GuidanceDocument a owl:Class ; rdfs:subClassOf :SupportResource .
+:ReferralService a owl:Class ; rdfs:subClassOf :SupportResource .
+
+:hasConcern a owl:ObjectProperty ; rdfs:domain :Student ; rdfs:range :StudentConcern .
+:supportedBy a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :SupportResource .
+:recommendsResource a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :GuidanceDocument .
+:requiresReferral a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :ReferralService .
+:relatedTo a owl:ObjectProperty, owl:SymmetricProperty .
+:applicableConcern a owl:ObjectProperty ; rdfs:domain :SupportResource ; rdfs:range :StudentConcern .
+:title a owl:DatatypeProperty . :description a owl:DatatypeProperty . :source a owl:DatatypeProperty .
+:eligibility a owl:DatatypeProperty . :contact a owl:DatatypeProperty . :keyword a owl:DatatypeProperty .
+:category a owl:DatatypeProperty . :isUrgent a owl:DatatypeProperty .
+
+:ExamStress a :AcademicConcern ; rdfs:label "exam stress" ; :category "exam" ;
+  :keyword "exam", "exams", "examination", "test anxiety", "panic before exams" ;
+  :relatedTo :TimeManagement, :GeneralStress ; :supportedBy :UniversityCounselling ;
+  :requiresReferral :UniversityCounselling ; :recommendsResource :D1 .
+:StudyPlanning a :AcademicConcern ; rdfs:label "study planning" ; :category "study" ;
+  :keyword "study", "studies", "study plan", "lectures", "semester", "assignments", "academic advice", "subjects", "gpa" ;
+  :relatedTo :TimeManagement ; :supportedBy :AcademicAdvising ; :recommendsResource :D2 .
+:TimeManagement a :AcademicConcern ; rdfs:label "time management" ; :category "time" ;
+  :keyword "time management", "manage time", "manage my time", "deadlines", "procrastinate", "schedule" ;
+  :supportedBy :AcademicAdvising ; :recommendsResource :D3 .
+:UniversityAdjustment a :AdjustmentConcern ; rdfs:label "university adjustment" ; :category "adjustment" ;
+  :keyword "first year", "lonely", "homesick", "new here", "make friends", "adjust", "ragging" ;
+  :relatedTo :GeneralStress ; :supportedBy :StudentWelfare ; :recommendsResource :D4 .
+:GeneralStress a :WellbeingConcern ; rdfs:label "stress and wellbeing" ; :category "wellbeing" ;
+  :keyword "stress", "stressed", "pressure", "sleep", "anxious", "anxiety", "sad", "worried", "overwhelmed", "tablets" ;
+  :supportedBy :UniversityCounselling ; :requiresReferral :UniversityCounselling ; :recommendsResource :D5 .
+:FinancialDifficulty a :FinancialConcern ; rdfs:label "financial difficulty" ; :category "financial" ;
+  :keyword "money", "pay", "financial", "boarding", "bursary", "scholarship", "afford" ;
+  :supportedBy :StudentWelfare ; :requiresReferral :StudentWelfare ; :recommendsResource :D6 .
+:CrisisRisk a :CrisisConcern ; rdfs:label "crisis risk" ; :category "crisis" ; :isUrgent true ;
+  :keyword "end my life", "ending my life", "kill myself", "suicide", "suicidal", "hurt myself", "hurting myself",
+    "self harm", "self-harm", "not want to live", "dont want to live", "want to die", "nothing matters anymore",
+    "better off dead", "overdose", "kill himself", "kill herself", "hurt himself", "hurt herself" ;
+  :requiresReferral :Helpline1926, :CCCline1333, :Sumithrayo .
+
+:UniversityCounselling a :ReferralService ; :title "University counselling service" ; :contact "PLACEHOLDER" ; :eligibility "Registered students" .
+:AcademicAdvising a :ReferralService ; :title "Academic advising / your academic mentor" ; :contact "PLACEHOLDER" ; :eligibility "Registered students" .
+:StudentWelfare a :ReferralService ; :title "Student welfare office" ; :contact "PLACEHOLDER" ; :eligibility "Registered students" .
+:Helpline1926 a :ReferralService ; :title "National Mental Health Helpline" ; :contact "1926" .
+:CCCline1333 a :ReferralService ; :title "CCCline" ; :contact "1333" .
+:Sumithrayo a :ReferralService ; :title "Sri Lanka Sumithrayo" ; :contact "see srilankasumithrayo.lk" ; :source "https://srilankasumithrayo.lk" .
+
+:D1 a :GuidanceDocument ; :title "Coping with exam stress" ; :applicableConcern :ExamStress .
+:D2 a :GuidanceDocument ; :title "Study planning" ; :applicableConcern :StudyPlanning .
+:D3 a :GuidanceDocument ; :title "Managing time" ; :applicableConcern :TimeManagement .
+:D4 a :GuidanceDocument ; :title "Settling into university" ; :applicableConcern :UniversityAdjustment .
+:D5 a :GuidanceDocument ; :title "Stress and sleep" ; :applicableConcern :GeneralStress .
+:D6 a :GuidanceDocument ; :title "Money difficulties" ; :applicableConcern :FinancialDifficulty .
